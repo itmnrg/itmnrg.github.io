@@ -30,6 +30,14 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line
 footer { color: var(--sub); font-size: .85rem; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
 .lang { float: right; font-size: .9rem; }
 
+/* App Store へのリンク（ロゴは使わず文字だけ。配信日の前は予約の案内を添える） */
+.store { margin: -8px 0 24px; }
+.store-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+  border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none;
+}
+.store p { margin: 6px 0 0; color: var(--sub); font-size: .85rem; }
+
 /* お問い合わせフォーム（送信はせず、メールアプリを開くだけ） */
 label { display: block; font-weight: 700; margin: 16px 0 6px; }
 .hint { display: block; font-weight: 400; color: var(--sub); font-size: .85rem; }
