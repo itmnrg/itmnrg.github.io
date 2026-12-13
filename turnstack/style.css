@@ -1,0 +1,61 @@
+/* Turnstack のアプリと同じ色（夜の紫とミント）。外観は端末の設定に合わせる */
+:root {
+  --bg: #F3F0FB; --surface: #FFFFFF; --text: #1A1636; --sub: #5E5880;
+  --line: #DCD6F0; --accent: #5640B8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D0A1F; --surface: #1A1636; --text: #F3F0FF; --sub: #B3ACD8;
+    --line: #3A3276; --accent: #5EF0CF;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, sans-serif;
+  line-height: 1.8; -webkit-text-size-adjust: 100%;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; color: var(--accent); margin: 0 0 8px; }
+.brand img { width: 40px; height: 40px; border-radius: 9px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
+h3 { font-size: 1rem; margin: 20px 0 4px; }
+p, li { font-size: 1rem; }
+.lead { color: var(--sub); margin: 0 0 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 12px 0; }
+a { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 24px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+footer { color: var(--sub); font-size: .85rem; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+.lang { float: right; font-size: .9rem; }
+
+/* App Store へのリンク（ロゴは使わず文字だけ）。配信が始まったら使う */
+.store { margin: -8px 0 24px; }
+.store-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+  border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none;
+}
+.store p { margin: 6px 0 0; color: var(--sub); font-size: .85rem; }
+
+/* お問い合わせフォーム（送信はせず、メールアプリを開くだけ） */
+label { display: block; font-weight: 700; margin: 16px 0 6px; }
+.hint { display: block; font-weight: 400; color: var(--sub); font-size: .85rem; }
+input[type=text], select, textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 44px;
+}
+textarea { min-height: 110px; resize: vertical; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds input { position: absolute; opacity: 0; }
+.kinds label { margin: 0; font-weight: 400; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.kinds input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.kinds input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bug-only[hidden] { display: none; }
+button {
+  font: inherit; font-weight: 700; border: 0; border-radius: 999px; min-height: 52px; width: 100%;
+  background: var(--accent); color: var(--bg); margin-top: 24px; cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--line); font-weight: 400; min-height: 44px; margin-top: 12px; }
+.note { color: var(--sub); font-size: .85rem; text-align: center; }
